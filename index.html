@@ -362,11 +362,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Flo Heidinger-Strümpf</a>
+    <a class="nlm" href="#newsletter"><svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Newsletter</a>
     <ul class="tabs">
       <li><a href="#top" data-v="view-home">Start</a></li>
       <li><a href="#youthmind" data-v="view-youthmind">Programm</a></li>
       <li><a href="#workshops" data-v="view-workshops">Workshops</a></li>
       <li><a href="#ueber-flo" data-v="view-ueber-flo">Über mich</a></li>
+      <li><a class="nlt" href="#newsletter"><svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Newsletter</a></li>
     </ul>
     <a class="btn" href="https://cal.com/heidinger-struempf/erstgesprach?user=heidinger-struempf&amp;overlayCalendar=true">Strategiegespräch</a>
   </div>
@@ -897,6 +899,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </form>
   </div>
 </section>
+<section class="band nlband" id="newsletter">
+  <div class="wrap nl">
+    <div>
+      <p class="nlbig">Newsletter</p>
+      <h2>Impulse für den Kopf im Fußball.</h2>
+      <p class="lead">Kurze, praktische Tipps rund um Selbstvertrauen, Druck und Rückschläge. Für Eltern von jungen Talenten und für Spieler:innen selbst. Kein Spam, jederzeit abmeldbar.</p>
+    </div>
+    <form class="nlform" id="nlform" novalidate>
+      <p hidden><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Vorname<input id="nl-name" name="vorname" required autocomplete="given-name" maxlength="100"></label>
+      <label>E-Mail<input id="nl-mail" name="email" type="email" required autocomplete="email" maxlength="200"></label>
+      <label class="chk"><input id="nl-ok" type="checkbox" name="einwilligung" required> <span>Ja, ich möchte den Newsletter per E-Mail erhalten. Die Einwilligung kann ich jederzeit widerrufen. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</span></label>
+      <button class="btn" type="submit">Kostenlos anmelden</button>
+      <p class="nlnote" id="nl-msg" role="status" aria-live="polite">Du bekommst gleich eine E-Mail. Bitte bestätige darin deine Anmeldung.</p>
+    </form>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <div><strong style="color:var(--ink)">Florian Heidinger-Strümpf</strong> · Mentaltraining im Fußball · Wiener Neustadt · © 2026</div>
@@ -928,6 +947,27 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   document.getElementById('tprev').addEventListener('click',()=>step(-1));
   document.getElementById('tnext').addEventListener('click',()=>step(1));
   tw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+{
+  // Newsletter: MailerLite (Double-Opt-in) + Google Sheet
+  const ML_URL='https://assets.mailerlite.com/jsonp/2835340/forms/206715013380966026/subscribe';
+  const SHEET_URL=''; // Web-App-URL des Google Apps Script (endet auf /exec)
+  const f=document.getElementById('nlform'),msg=document.getElementById('nl-msg');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f['bot-field'].value)return;
+    const name=f.vorname.value.trim(),mail=f.email.value.trim();
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)||!f.einwilligung.checked){msg.textContent='Bitte Vorname, gültige E-Mail und Häkchen ausfüllen.';return}
+    const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Einen Moment …';
+    if(SHEET_URL)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({vorname:name,email:mail,einwilligung:'ja'})}).catch(()=>{});
+    try{
+      const r=await fetch(ML_URL,{method:'POST',body:new URLSearchParams({'fields[name]':name,'fields[email]':mail,'ml-submit':'1','anticsrf':'true'})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||d.success===false)throw 0;
+      f.reset();msg.innerHTML='<b>Fast geschafft!</b> Schau in dein Postfach und bestätige deine Anmeldung. Kein Mail da? Sieh auch im Spam-Ordner nach.';
+    }catch(_){msg.textContent='Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib mir eine E-Mail.'}
+    btn.disabled=false;
+  });
 }
 </script>
 </body>
