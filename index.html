@@ -966,7 +966,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 }
 {
   // Newsletter: MailerLite (Double-Opt-in) + Google Sheet
-  const ML_URL='https://assets.mailerlite.com/jsonp/2835340/forms/206715013380966026/subscribe';
+  const ML_URL='https://assets.mailerlite.com/jsonp/2869897/forms/206912526663812818/subscribe';
   const SHEET_URL=''; // Web-App-URL des Google Apps Script (endet auf /exec)
   const f=document.getElementById('nlform'),msg=document.getElementById('nl-msg');
   f.addEventListener('submit',async e=>{
@@ -975,12 +975,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     const name=f.vorname.value.trim(),mail=f.email.value.trim();
     if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)||!f.einwilligung.checked){msg.textContent='Bitte Vorname, gültige E-Mail und Häkchen ausfüllen.';return}
     const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Einen Moment …';
-    if(SHEET_URL)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({vorname:name,email:mail,einwilligung:'ja'})}).catch(()=>{});
     try{
       const r=await fetch(ML_URL,{method:'POST',body:new URLSearchParams({'fields[name]':name,'fields[email]':mail,'ml-submit':'1','anticsrf':'true'})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok||d.success===false)throw 0;
-      f.reset();msg.innerHTML='<b>Fast geschafft!</b> Schau in dein Postfach und bestätige deine Anmeldung. Kein Mail da? Sieh auch im Spam-Ordner nach.';
+      if(SHEET_URL)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({vorname:name,email:mail,einwilligung:'ja'})}).catch(()=>{});
+      f.reset();msg.innerHTML='<b>Fast geschafft!</b> Schau in dein Postfach und bestätige deine Anmeldung. Die Bestätigungsmail kommt automatisch von MailerLite und kann auf Englisch sein: einfach auf den Knopf klicken. Kein Mail da? Sieh auch im Spam-Ordner nach.';
     }catch(_){msg.textContent='Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib mir eine E-Mail.'}
     btn.disabled=false;
   });
