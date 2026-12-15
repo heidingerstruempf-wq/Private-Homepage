@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/jakarta-0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/flo-portrait.webp" as="image" fetchpriority="high">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Florian Heidinger-Strümpf – Mentaltraining für Fußballtalente", "description": "Mentaltraining für Fußballtalente von 10 bis 20 Jahren: mehr Selbstvertrauen, Fehler schneller abhaken, und am Spieltag zeigen, was in ihnen steckt. Online oder in Wiener Neustadt.", "url": "https://heidinger-struempf.at/", "image": "https://heidinger-struempf.at/img/flo-portrait.jpg", "telephone": "+43 664 49 512 52", "email": "florian@mindgoals.academy", "address": {"@type": "PostalAddress", "streetAddress": "Neunkirchner Str. 5", "postalCode": "2700", "addressLocality": "Wiener Neustadt", "addressCountry": "AT"}, "areaServed": ["Wiener Neustadt", "Niederösterreich", "Österreich"], "founder": {"@type": "Person", "name": "Florian Heidinger-Strümpf", "jobTitle": "Mentaltrainer"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Florian Heidinger-Strümpf – Mentaltraining für Fußballtalente", "description": "Mentaltraining für Fußballtalente von 10 bis 20 Jahren: mehr Selbstvertrauen, Fehler schneller abhaken, und am Spieltag zeigen, was in ihnen steckt. Online oder in Wiener Neustadt.", "url": "https://heidinger-struempf.at/", "image": "https://heidinger-struempf.at/img/flo-portrait.jpg", "telephone": "+43 664 49 512 52", "email": "flo@heidinger-struempf.at", "address": {"@type": "PostalAddress", "streetAddress": "Neunkirchner Str. 5", "postalCode": "2700", "addressLocality": "Wiener Neustadt", "addressCountry": "AT"}, "areaServed": ["Wiener Neustadt", "Niederösterreich", "Österreich"], "founder": {"@type": "Person", "name": "Florian Heidinger-Strümpf", "jobTitle": "Mentaltrainer"}}</script>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE  ruhig, klar, vertrauenswürdig: ein Profi, der nichts übertreiben muss
@@ -246,6 +246,34 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .players img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:var(--soft)}
 .players figcaption{margin-top:12px}.players b{display:block}.players span{color:var(--mut);font-size:14px}
 @media(max-width:820px){.bonusband .wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:220px}.players{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* youthmind: grosse Schrift, Themen, Moeglich, Story */
+#view-youthmind h2{font-size:clamp(36px,5.4vw,68px);line-height:1.02}
+#view-youthmind .head{margin-bottom:56px}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tp{position:relative;overflow:hidden;border:1px solid #2a2d33;border-radius:22px;background:#17191d;padding:34px 30px 30px;min-height:260px;display:flex;flex-direction:column}
+.tp::before{content:attr(data-w);position:absolute;left:-6px;top:-14px;font-size:clamp(70px,8vw,112px);font-weight:800;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px #2c2f36;white-space:nowrap;pointer-events:none}
+.tp i{position:relative;display:block;width:44px;border-top:2px solid var(--y);margin-bottom:22px}
+.tp h3{position:relative;font-size:clamp(24px,2.3vw,30px);letter-spacing:-.025em;line-height:1.1;color:var(--y)}
+.tp p{position:relative;margin:auto 0 0;padding-top:28px;color:#c4c8cf}
+.poss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--line)}
+.poss div{align-content:start;padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px}
+.poss svg{width:26px;height:26px;fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:var(--y);border-radius:50%;padding:4px;margin-top:3px}
+.poss b{font-size:clamp(20px,1.9vw,24px);letter-spacing:-.02em;line-height:1.2}
+.poss p{grid-column:2;margin:6px 0 0;color:var(--mut)}
+.mid-cta{margin-top:44px;display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative;padding-top:8px}
+.steps4::before{content:"";position:absolute;left:0;right:0;top:96px;border-top:1px solid #3a3d44}
+.steps4 article:nth-child(even){padding-top:90px}
+.steps4 .n{display:block;font-size:clamp(52px,5.5vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--y);margin-bottom:56px}
+.steps4 article:nth-child(even) .n{margin-bottom:22px}
+.steps4 h3{color:#fff;font-size:22px;margin-bottom:12px}
+.steps4 p{color:#b9bec6;margin:0}
+.story-end{margin-top:56px;padding-top:32px;border-top:1px solid #2a2d33;display:flex;gap:18px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.story-end p{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.2;max-width:24em}
+.story-end span{color:var(--y)}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4::before{display:none}.steps4 article:nth-child(even){padding-top:0}.steps4 .n,.steps4 article:nth-child(even) .n{margin-bottom:16px}}
+@media(max-width:600px){.topics,.poss,.steps4{grid-template-columns:minmax(0,1fr)}.tp{min-height:200px}}
+.forwho{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:22em;margin:0 0 48px}
 .inv{background:#111;color:#fff}
 .inv .lead,.inv .kicker{color:#b9bec6}
 .inv .facts{color:#b9bec6}
@@ -559,7 +587,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <p class="lead">Dein Kind versteht, was im Kopf passiert, und bekommt Übungen und Strategien, die es sofort im Training und im Spiel einsetzen kann.</p>
       <div class="acts">
         <a class="btn" href="https://cal.com/heidinger-struempf/erstgesprach?user=heidinger-struempf&amp;overlayCalendar=true">Kostenloses Strategiegespräch sichern</a>
-        <a class="link" href="#youthmind-inhalt">Was drin ist</a>
       </div>
       <ul class="facts"><li>4 Monate</li><li>Persönliche Betreuung auf höchstem Niveau</li><li>Online oder in Wiener Neustadt</li></ul>
     </div>
@@ -598,16 +625,40 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="band" id="youthmind-inhalt">
+<section class="band inv" id="youthmind-themen">
   <div class="wrap">
-    <div class="head"><h2>Das steckt in YouthMind</h2><p class="lead">Persönliches Training und Begleitung zwischen den Einheiten. So bleibt das Gelernte nicht in der Stunde hängen, sondern kommt im Alltag und am Spieltag an.</p></div>
-    <div class="grid g3 incl">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c1-4 9-4 10 0M11 19c1-4 9-4 10 0"/></svg></div><h3>Individuelle 1:1-Einheiten</h3><p>Persönliches Training, genau auf dein Kind, seine Position und seine Themen abgestimmt.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg></div><h3>WhatsApp-Support</h3><p>Kurzer Draht zwischen den Einheiten, zum Beispiel vor einem wichtigen Spiel oder nach einem Rückschlag.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Videothek</h3><p>Übungen und Erklärvideos zum Nachschauen, jederzeit und so oft dein Kind möchte.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Visualisierungen</h3><p>Geführte Übungen für die entscheidenden Momente: vor dem Anpfiff, nach einem Fehler, beim Elfmeter, nach einer Verletzung.</p></article>
-      <article class="card dark"><h3>Ein fester Ansprechpartner</h3><p>Vier Monate lang begleite ich dein Kind persönlich und weiß, was es gerade braucht.</p><a class="btn y" href="https://cal.com/heidinger-struempf/erstgesprach?user=heidinger-struempf&amp;overlayCalendar=true">Strategiegespräch sichern</a></article>
-      <article class="card bonuscard"><span class="badge">Bonus</span><div><h3>Inklusive: Ernährungsworkshop</h3><p>Ein starker Kopf braucht einen gut versorgten Körper. Für dein Kind und für dich: was vor, während und nach dem Spiel auf den Teller gehört, Energie für Schule, Training und Regeneration und einfache Ideen, die im Familienalltag wirklich umsetzbar sind.</p></div></article>
+    <div class="head"><h2>Daran arbeiten wir.</h2><p class="lead">Die Themen, die junge Fußballer:innen auf dem Platz wirklich weiterbringen. Jedes Kind bringt dabei seine eigenen mit.</p></div>
+    <div class="topics"><article class="tp" data-w="SELBSTVERTRAUEN"><i></i><h3>Selbstvertrauen aufbauen</h3><p>Ein Glaube an das eigene Können, der nicht beim ersten Fehlpass verschwindet.</p></article><article class="tp" data-w="MUT"><i></i><h3>Mutig aufspielen</h3><p>Den Ball fordern, ins Dribbling gehen, den Abschluss suchen, statt sich zu verstecken.</p></article><article class="tp" data-w="FEHLER"><i></i><h3>Fehler abhaken</h3><p>Kurz ärgern, dann weiter. Die nächste Aktion ist immer die wichtigste.</p></article><article class="tp" data-w="HERAUSFORDERUNG"><i></i><h3>Herausforderungen meistern</h3><p>Sichtung, neue Mannschaft, starker Gegner: daran wachsen, statt daran zu zerbrechen.</p></article><article class="tp" data-w="DRUCK"><i></i><h3>Druck und Nervosität</h3><p>Nervosität ist normal. Dein Kind lernt, sie in Energie für das Spiel umzuwandeln.</p></article><article class="tp" data-w="FOKUS"><i></i><h3>Fokus behalten</h3><p>Im Spiel und bei sich bleiben, egal was von außen kommt, auch vom Spielfeldrand.</p></article></div>
+  </div>
+</section>
+
+<section class="band" id="youthmind-moeglich">
+  <div class="wrap">
+    <div class="head"><h2>Was wird möglich, wenn der Kopf nicht mehr bremst?</h2><p class="lead">Das Ziel: Dein Kind versteht, was es bisher zurückgehalten hat, und lernt, wie es das ändert. Damit es auf dem Platz zeigt, was in ihm steckt.</p></div>
+    <div class="poss"><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Es geht mit Vorfreude in Spiele.</b><p>Jedes Spiel, auch eine Sichtung, wird zur Chance statt zur Prüfung.</p></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Die Leichtigkeit kommt zurück.</b><p>Statt sich ständig anzutreiben, spielt es wieder mit Freude.</p></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Druck fühlt sich nicht mehr so schwer an.</b><p>Dein Kind kennt Wege, mit Anspannung umzugehen, und kann sie sogar für sich nutzen.</p></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Ein Fehler bleibt ein Fehler, nicht ein ganzes Spiel.</b><p>Weil es gelernt hat, sich schnell wieder zu fangen.</p></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Es merkt früher, wann der Kopf bremst.</b></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Rückschläge werfen es nicht mehr so sehr aus der Bahn.</b><p>Bank, Verletzung oder Nicht-Nominierung: es weiß, wie es damit umgeht.</p></div><div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Und du weißt, wie du es gut unterstützt.</b><p>Ohne zusätzlichen Druck, mit den richtigen Worten zur richtigen Zeit.</p></div></div>
+    <div class="mid-cta"><a class="btn" href="https://cal.com/heidinger-struempf/erstgesprach?user=heidinger-struempf&amp;overlayCalendar=true">Kostenloses Strategiegespräch sichern</a></div>
+  </div>
+</section>
+
+<section class="band inv" id="youthmind-story">
+  <div class="wrap">
+    <div class="head"><h2>Ich war selbst einer dieser Spieler.</h2><p class="lead">Darum gibt es das Programm YouthMind.</p></div>
+    <div class="steps4"><article><span class="n">01</span><h3>Ein großes Ziel</h3><p>Als junger Fußballer wollte ich so weit nach oben wie möglich. Ich habe Fußball geliebt, gelebt und viel investiert.</p></article><article><span class="n">02</span><h3>Die fehlende Leichtigkeit</h3><p>Unter der Woche lief es, am Spieltag standen mir meine eigenen Gedanken im Weg. Meine Leistungen schwankten, und ich wusste nicht, warum.</p></article><article><span class="n">03</span><h3>Die mentale Seite entdeckt</h3><p>Im Sportwissenschaftsstudium bin ich auf die mentale Seite des Sports gestoßen. Es folgten weitere Ausbildungen und viele Fortbildungen.</p></article><article><span class="n">04</span><h3>Heute gebe ich es weiter</h3><p>Jungen Talenten gebe ich die Werkzeuge mit, die mir damals gefehlt haben. Damit sie nicht jahrelang mit denselben Hürden kämpfen.</p></article></div>
+    <div class="story-end"><p>Der Kopf wird im Verein kaum trainiert. <span>Das ändern wir.</span></p><a class="btn y" href="https://cal.com/heidinger-struempf/erstgesprach?user=heidinger-struempf&amp;overlayCalendar=true">Strategiegespräch sichern</a></div>
+  </div>
+</section>
+
+<section class="band soft" id="youthmind-fuer-wen">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Für wen ist YouthMind?</h2>
+    <p class="forwho">Für Fußballtalente ab 10 Jahren, die wissen, wie wichtig der Kopf für ihre <mark>sportliche und persönliche</mark> Entwicklung ist.</p>
+    <div class="who">
+      <div><b>Talente ab 10 Jahren</b><span>Talentierte Fußballer:innen, die ihr Potenzial abrufen wollen</span></div>
+      <div><b>LAZ-Spieler:innen</b><span>Landesverbands-Ausbildungszentren</span></div>
+      <div><b>NWZ- &amp; NLZ-Spieler:innen</b><span>Nachwuchs- und Nachwuchsleistungszentren</span></div>
+      <div><b>Akademiespieler:innen</b><span>Fußballakademien und Leistungszentren</span></div>
+      <div><b>Übergangsbereich</b><span>Der Sprung vom Nachwuchs in den Erwachsenenfußball</span></div>
+      <div><b>Jungprofis</b><span>Junge Profis am Anfang ihrer Karriere</span></div>
     </div>
   </div>
 </section>
