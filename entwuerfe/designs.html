@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#e9ebef;display:flex;gap:40px;padding:40px;align-items:flex-start}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.18);flex:none}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:14px;font-weight:700}
+.lbl{position:absolute;bottom:0;left:0;right:0}
+/* ---------- A: Flutlicht ---------- */
+.a{background:#0e0f11;color:#fff}
+.a .top{padding:8px 24px 0;display:flex;justify-content:space-between;align-items:center}
+.a .top small{color:#8b9099;font-size:13px}
+.a h1{font-size:26px;font-weight:800;margin-top:2px}
+.a .av{width:44px;height:44px;border-radius:50%;background:#f9c041;color:#111;display:grid;place-items:center;font-weight:800}
+.a .ringrow{display:flex;align-items:center;gap:20px;margin:24px 24px 0;background:#18191c;border-radius:22px;padding:18px}
+.a .ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#f9c041 0 25%,#2a2c30 25% 100%);display:grid;place-items:center;flex:none}
+.a .ring div{width:78px;height:78px;border-radius:50%;background:#18191c;display:grid;place-items:center;text-align:center;line-height:1}
+.a .ring b{font-size:28px;font-weight:800}.a .ring span{font-size:11px;color:#8b9099}
+.a .ringrow p{font-size:14px;color:#c9ccd2;line-height:1.45}.a .ringrow p b{color:#fff;display:block;font-size:16px;margin-bottom:2px}
+.a .hero{margin:16px 24px 0;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#2b2d33 0%,#121316 70%);position:relative;height:210px;padding:20px}
+.a .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(249,192,65,.35),transparent 55%)}
+.a .tag{display:inline-block;background:#f9c041;color:#111;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;position:relative}
+.a .hero h2{font-size:24px;margin-top:12px;position:relative}.a .hero p{color:#c9ccd2;font-size:14px;position:relative;margin-top:4px}
+.a .play{position:absolute;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#f9c041;display:grid;place-items:center;font-size:22px;color:#111}
+.a .sec{margin:22px 24px 10px;font-size:13px;color:#8b9099;font-weight:700;letter-spacing:.06em}
+.a .row{margin:0 24px 8px;display:flex;align-items:center;gap:14px;background:#18191c;border-radius:16px;padding:12px 14px}
+.a .row i{font-style:normal;width:38px;height:38px;border-radius:12px;background:#2a2c30;display:grid;place-items:center;font-weight:800;color:#f9c041}
+.a .row.d i{background:#f9c041;color:#111}.a .row.l{opacity:.45}
+.a .row span{font-weight:600;font-size:15px;flex:1}.a .row small{color:#8b9099;font-size:12px}
+.a .nav{position:absolute;bottom:0;left:0;right:0;height:84px;background:#141518;border-top:1px solid #222;display:flex;justify-content:space-around;padding-top:12px;font-size:11px;color:#8b9099;text-align:center}
+.a .nav div b{display:block;font-size:20px;margin-bottom:2px}.a .nav .on{color:#f9c041}
+/* ---------- B: Rasen ---------- */
+.b{background:#f4f8f1;color:#163020}
+.b .top{padding:6px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.b h1{font-size:24px;font-weight:800}.b .top small{color:#5b7564;font-size:13px}
+.b .streak{background:#fff;border-radius:16px;padding:8px 12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.b .badges{display:flex;gap:10px;margin:18px 22px 0}
+.b .badges div{flex:1;background:#fff;border-radius:16px;padding:10px 0;text-align:center;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.b .badges div.z{filter:grayscale(1);opacity:.35}
+.b .map{position:relative;margin:10px 0 0;height:560px;background:repeating-linear-gradient(180deg,#e6f2df 0 70px,#eef7e9 70px 140px)}
+.b svg{position:absolute;inset:0}
+.b .st{position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.b .st.d{background:#1f9d55;color:#fff}.b .st.now{background:#ffcf33;color:#163020;width:80px;height:80px;font-size:26px;box-shadow:0 6px 0 #d9a800,0 0 0 8px rgba(255,207,51,.3)}
+.b .st.l{background:#d5dfd0;color:#8aa394}
+.b .bubble{position:absolute;background:#163020;color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;transform:translate(-50%,0);white-space:nowrap}
+.b .bubble:after{content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#163020}
+.b .bubble small{display:block;font-weight:500;color:#b5ccbb}
+.b .cta{position:absolute;left:22px;right:22px;bottom:30px;background:#1f9d55;color:#fff;border-radius:18px;padding:16px;font-weight:800;text-align:center;font-size:16px;box-shadow:0 6px 0 #157a40}
+/* ---------- C: Matchday ---------- */
+.c{background:#0b1f3a;color:#fff}
+.c .top{padding:6px 22px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9fb3d1}
+.c .card{margin:14px 22px 0;border-radius:26px;padding:22px;background:linear-gradient(145deg,#19d3c5 0%,#1a7fd6 55%,#5b3fd6 100%);position:relative;overflow:hidden;height:300px}
+.c .card:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:24px solid rgba(255,255,255,.12);border-radius:50%}
+.c .card small{font-size:12px;font-weight:700;letter-spacing:.1em;opacity:.85}
+.c .card h1{font-size:30px;font-weight:800;line-height:1.05;margin-top:6px}
+.c .lvl{position:absolute;right:22px;top:22px;text-align:center;line-height:1;z-index:1}.c .lvl b{font-size:44px;font-weight:800;display:block}.c .lvl span{font-size:11px;font-weight:700;letter-spacing:.1em}
+.c .stats{position:absolute;left:22px;right:22px;bottom:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c .stats div{background:rgba(11,31,58,.35);border-radius:14px;padding:10px 0;text-align:center}
+.c .stats b{display:block;font-size:22px;font-weight:800}.c .stats span{font-size:10px;font-weight:700;letter-spacing:.06em;opacity:.85}
+.c .wk{margin:18px 22px 0;display:flex;gap:12px}
+.c .wk div{flex:1;border-radius:20px;padding:16px;background:#132b4d}
+.c .wk div.hot{background:#ff5a5f}
+.c .wk small{font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.8}.c .wk b{display:block;font-size:17px;margin-top:6px;line-height:1.2}
+.c .wk p{font-size:12px;margin-top:10px;opacity:.85}
+.c .strip{margin:18px 22px 0;display:flex;gap:6px}
+.c .strip i{flex:1;height:34px;border-radius:8px;background:#132b4d;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#5d7699}
+.c .strip i.d{background:#19d3c5;color:#0b1f3a}.c .strip i.n{background:#ff5a5f;color:#fff}
+.c .sec{margin:20px 22px 0;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9fb3d1}
+.c .fb{margin:10px 22px 0;background:#fff;color:#0b1f3a;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}
+.c .fb span{font-size:28px}.c .fb b{display:block}.c .fb small{color:#5d7699;font-size:13px}
+.cap{position:absolute;top:-30px}
+</style></head><body>
+
+<!-- A -->
+<div class="phone a" id="a">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top"><div><small>Guten Abend</small><h1>Hallo Luca!</h1></div><div class="av">L</div></div>
+  <div class="ringrow"><div class="ring"><div><span>WOCHE</span><br><b>4</b><br><span>von 16</span></div></div>
+    <p><b>Starke Woche! 🔥</b>3 Wochen abgeschlossen. Nächste Woche ab Mittwoch, 24. Dezember.</p></div>
+  <div class="hero"><span class="tag">NEU · WOCHE 4</span><h2>Visualisierung</h2><p>Video · 7 Min · + Aufgabe</p><div class="play">▶</div></div>
+  <div class="sec">DEIN PROGRAMM</div>
+  <div class="row d"><i>✓</i><span>Konzentration im Spiel</span><small>Woche 3</small></div>
+  <div class="row d"><i>✓</i><span>Ziele, die dich antreiben</span><small>Woche 2</small></div>
+  <div class="row l"><i>5</i><span>Selbstgespräche</span><small>🔒 24. Dez</small></div>
+  <div class="nav"><div class="on"><b>⌂</b>Start</div><div><b>◉</b>Visualisieren</div><div><b>✎</b>Feedback</div><div><b>🏅</b>Abzeichen</div></div>
+</div>
+
+<!-- B -->
+<div class="phone b" id="b">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top"><div><small>Deine Reise</small><h1>Hallo Luca! ⚽</h1></div><div class="streak">🔥 4</div></div>
+  <div class="badges"><div>🚀</div><div>⚽</div><div>💬</div><div class="z">🧠</div><div class="z">🏆</div></div>
+  <div class="map">
+    <svg viewBox="0 0 390 560"><path d="M195 520 C 60 470, 60 420, 120 390 S 320 330, 270 270 S 60 200, 140 150 S 300 80, 230 30" fill="none" stroke="#c4d8bb" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
+    <div class="st d" style="left:195px;top:500px">✓</div>
+    <div class="st d" style="left:95px;top:410px">✓</div>
+    <div class="st d" style="left:250px;top:330px">✓</div>
+    <div class="st now" style="left:120px;top:225px">4</div>
+    <div class="bubble" style="left:120px;top:280px">Visualisierung<small>Neu diese Woche · 7 Min</small></div>
+    <div class="st l" style="left:265px;top:130px">5</div>
+    <div class="st l" style="left:170px;top:40px">6</div>
+    <div class="cta">▶  Woche 4 starten</div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="phone c" id="c">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top"><span>MENTAL STARK</span><span>Woche 4 / 16</span></div>
+  <div class="card">
+    <div class="lvl"><b>74</b><span>MENTAL</span></div>
+    <small>SPIELERKARTE</small><h1>Luca<br>M.</h1>
+    <div class="stats"><div><b>6</b><span>RUHE</span></div><div><b>8</b><span>FOKUS</span></div><div><b>7</b><span>MUT</span></div><div><b>5</b><span>RESET</span></div></div>
+  </div>
+  <div class="wk"><div class="hot"><small>DIESE WOCHE</small><b>Visualisierung</b><p>▶ Video ansehen</p></div><div><small>BIBLIOTHEK</small><b>5 Visualisie&shy;rungen</b><p>Neu freigeschaltet</p></div></div>
+  <div class="strip"><i class="d">1</i><i class="d">2</i><i class="d">3</i><i class="n">4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+  <div class="sec">NACH DER WOCHE</div>
+  <div class="fb"><span>📝</span><div><b>Wochen-Feedback</b><small>Wie lief Woche 3? · 2 Min</small></div></div>
+</div>
+</body></html>

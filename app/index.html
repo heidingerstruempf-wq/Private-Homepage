@@ -15,155 +15,529 @@
 <style>
 :root{--bg:#fff;--ink:#111;--mut:#5a606a;--soft:#f0f2f5;--line:#eceef1;--y:#f9c041}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--soft);color:var(--ink);-webkit-tap-highlight-color:transparent}
-header{background:var(--ink);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 24px}
-header h1{margin:0;font-size:24px;font-weight:800}
-header p{margin:4px 0 16px;color:#c9ccd2;font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:var(--y);color:var(--ink);cursor:pointer}
+button.ghost{background:var(--soft)}
+button:disabled{opacity:.6}
+
+/* Login */
+#login{min-height:100vh;min-height:100dvh;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
+#login .box{max-width:420px;width:100%;margin:0 auto}
+#login img{width:72px;height:72px;margin-bottom:20px}
+#login h1{margin:0 0 6px;font-size:28px;font-weight:800}
+#login p{color:#c9ccd2;margin:0 0 26px;line-height:1.5}
+#login label{display:block;font-size:13px;font-weight:600;color:#c9ccd2;margin-bottom:6px}
+#code{width:100%;font:inherit;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 16px;border-radius:12px;border:2px solid #333;background:#1c1c1c;color:#fff;outline:none}
+#code:focus{border-color:var(--y)}
+#login button{width:100%;margin-top:14px;padding:14px;font-size:16px}
+#fehler{background:#3a1d1d;color:#ffb4b4;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px;line-height:1.45}
+#login small{display:block;margin-top:26px;color:#8b9099;font-size:13px;line-height:1.5}
+#login small a{color:var(--y)}
+
+/* App */
+header{background:var(--ink);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 0}
+.kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0;font-size:22px;font-weight:800}
+header p{margin:4px 0 14px;color:#c9ccd2;font-size:14px}
+#abmelden{background:#262626;color:#c9ccd2;font-size:13px;padding:8px 12px;flex:none}
 .bar{height:8px;background:#333;border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--y);border-radius:8px;transition:width .4s}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:#c9ccd2;margin-top:8px}
+nav{display:flex;gap:6px;margin-top:16px}
+nav button{flex:1;background:transparent;color:#c9ccd2;border-radius:12px 12px 0 0;padding:12px 8px;position:relative;white-space:nowrap}
+nav #tabAbz{flex:0 0 auto;padding:12px 16px}
+nav button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+nav .badge{display:inline-block;background:var(--y);color:var(--ink);font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 main{padding:16px;max-width:640px;margin:0 auto}
 .hint{background:#fff;border:2px solid var(--y);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.45}
 .hint button{margin-top:10px}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:var(--y);color:var(--ink);cursor:pointer}
-button.ghost{background:var(--soft)}
-.week{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;font-weight:600}
-.week .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--y);font-weight:800}
-.week small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
-.week.locked{opacity:.55}
-.week.locked .n{background:var(--line);color:var(--mut)}
-.week.done .n{background:var(--y);color:var(--ink)}
-.week.now{outline:2px solid var(--y)}
-.week span.t{flex:1}
+.info{background:#fff;border-radius:14px;padding:18px 16px;margin-bottom:12px;line-height:1.5;font-size:14px;color:var(--mut)}
+.info b{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
+.item{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;font-weight:600}
+.item .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--y);font-weight:800;font-size:16px}
+.item small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+.item.locked{opacity:.55;cursor:default}
+.item.locked .n{background:var(--line);color:var(--mut)}
+.item.done .n{background:var(--y);color:var(--ink)}
+.item.now{outline:2px solid var(--y)}
+.item .t{flex:1}
+.item.visu .n{background:linear-gradient(135deg,#1d2b4a,#4a2f6b);color:#fff}
+.item.visu.locked .n{background:var(--line);color:var(--mut)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:14px 0 40px}
+footer a{color:var(--mut)}
+
 /* Detail */
 #detail{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:5}
 #detail.open{display:block}
-.dtop{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.dtop{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
 .dtop b{font-size:15px}
 .dbody{padding:16px;max-width:640px;margin:0 auto}
 .dbody h2{margin:4px 0 14px;font-size:22px}
-.video{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#c9ccd2;font-size:14px;text-align:center}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.5}
-.card h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.medium{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#c9ccd2;font-size:14px;text-align:center;padding:16px}
+.medium iframe,.medium video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.medium.audio{aspect-ratio:auto;padding:28px 16px;background:linear-gradient(135deg,#1d2b4a,#4a2f6b)}
+.medium audio{width:100%}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.5;white-space:pre-line}
+.card h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;white-space:normal}
 .card.p h3{color:#b8860b}
 label.chk{display:flex;gap:10px;align-items:center;margin:20px 0 40px;font-weight:600}
 label.chk input{width:22px;height:22px;accent-color:var(--ink)}
-footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 40px}
-footer a{color:var(--mut)}
+/* Fragebogen */
+#fb{position:fixed;inset:0;background:var(--soft);overflow:auto;display:none;z-index:6}
+#fb.open{display:block}
+.fbkopf{background:var(--ink);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 22px}
+.fbkopf h2{margin:0 0 6px;font-size:22px}
+.fbkopf p{margin:0;color:#c9ccd2;line-height:1.5;font-size:14px}
+.fbbody{padding:16px;max-width:640px;margin:0 auto}
+.frage{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;border:2px solid transparent}
+.frage.fehlt{border-color:#e5484d}
+.frage .f{font-weight:700;margin-bottom:12px;line-height:1.4}
+.frage .f i{font-style:normal;font-weight:500;color:var(--mut);font-size:13px}
+.skala{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.skala button,.opts button{background:var(--soft);padding:10px 0;border-radius:8px;font-size:15px}
+.skala button[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.skl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{padding:10px 14px;font-weight:600}
+.frage textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:70px;background:var(--soft);resize:vertical}
+.einw{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:16px;font-size:14px;line-height:1.45;margin-bottom:12px;border:2px solid transparent}
+.einw.fehlt{border-color:#e5484d}
+.einw input{width:22px;height:22px;flex:none;accent-color:var(--ink);margin:0}
+.einw a{color:var(--ink)}
+.fbaktion{display:flex;gap:10px;margin:6px 0 40px}
+.fbaktion button{flex:1;padding:14px}
+#fbFehler{color:#c4161c;font-size:14px;margin-bottom:10px}
+.feedbackCard{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;width:100%;text-align:left}
+.feedbackCard .n{font-size:26px}
+.feedbackCard small{display:block;color:#c9ccd2;font-weight:500;margin-top:2px}
+/* Abzeichen */
+.abz{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.abz div{background:#fff;border-radius:14px;padding:16px 12px;text-align:center;font-size:13px;color:var(--mut);line-height:1.35}
+.abz div b{display:block;color:var(--ink);font-size:15px;margin:6px 0 2px}
+.abz div span{font-size:40px;display:block}
+.abz div.zu span{filter:grayscale(1);opacity:.3}
+.abz div.zu b{color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;transition:transform .35s;z-index:9;max-width:90vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast.zeigen{transform:translate(-50%,0)}
+.demo{background:#fff3cd;color:#7a5b00;font-size:12px;text-align:center;padding:6px;font-weight:600}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="titel"></h1>
-  <p id="untertitel"></p>
-  <div class="bar"><i id="fortschritt" style="width:0"></i></div>
-  <div class="meta"><span id="stand"></span><span id="naechste"></span></div>
-</header>
-<main>
-  <div class="hint" id="installHint" hidden></div>
-  <div class="hint" id="pushHint" hidden>
-    <b>Erinnerung jede Woche?</b><br>Lass dich benachrichtigen, sobald ein neues Video freigeschaltet ist.
-    <br><button id="pushBtn">Benachrichtigungen erlauben</button>
-  </div>
-  <div id="liste"></div>
-  <footer>
-    <button class="ghost" id="reset">Demo: Startdatum ändern</button><br><br>
-    <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a>
-  </footer>
-</main>
 
-<section id="detail" aria-modal="true" role="dialog">
-  <div class="dtop"><button class="ghost" id="zurueck">← Zurück</button><b id="dwoche"></b></div>
-  <div class="dbody">
-    <h2 id="dtitel"></h2>
-    <div class="video" id="dvideo"></div>
-    <div class="card"><h3>⚽ Deine Aufgabe diese Woche</h3><div id="dspieler"></div></div>
-    <div class="card p"><h3>👨‍👩‍👦 Tipp für Eltern</h3><div id="deltern"></div></div>
-    <label class="chk"><input type="checkbox" id="derledigt"> Woche erledigt</label>
+<!-- ===== Login ===== -->
+<section id="login" hidden>
+  <div class="box">
+    <img src="icon.svg" alt="">
+    <h1 id="lTitel"></h1>
+    <p>Dein persönlicher Bereich für das Mentaltraining. Gib den Zugangscode ein, den du per E-Mail bekommen hast.</p>
+    <form id="loginForm">
+      <label for="code">Zugangscode</label>
+      <input id="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required>
+      <button id="loginBtn">Anmelden</button>
+    </form>
+    <div id="fehler" hidden></div>
+    <small>Noch keinen Zugang? Die App ist Teil meines Mentaltrainings-Programms. <a id="hpLink" href="../">Mehr erfahren →</a></small>
   </div>
 </section>
 
-<script src="inhalte.js"></script>
+<!-- ===== App ===== -->
+<section id="app" hidden>
+  <div class="demo" id="demoBanner" hidden>DEMO-MODUS – noch nicht mit der Verwaltung verbunden</div>
+  <header>
+    <div class="kopf">
+      <div><h1 id="hallo"></h1><p id="untertitel"></p></div>
+      <button id="abmelden">Abmelden</button>
+    </div>
+    <div class="bar"><i id="fortschritt" style="width:0"></i></div>
+    <div class="meta"><span id="stand"></span><span id="naechste"></span></div>
+    <nav role="tablist">
+      <button role="tab" id="tabWochen" aria-selected="true">Wochen</button>
+      <button role="tab" id="tabVisu" aria-selected="false">Visualisierungen</button>
+      <button role="tab" id="tabAbz" aria-selected="false">🏅</button>
+    </nav>
+  </header>
+  <main>
+    <div class="hint" id="installHint" hidden></div>
+    <div class="hint" id="pushHint" hidden>
+      <b>Erinnerung jede Woche?</b><br>Lass dich benachrichtigen, sobald ein neues Video freigeschaltet ist.
+      <br><button id="pushBtn">Benachrichtigungen erlauben</button>
+    </div>
+    <button class="feedbackCard" id="feedbackCard" hidden><span class="n">📝</span><span><span id="feedbackTitel"></span><small>2 Minuten · Wie ist deine Woche gelaufen?</small></span></button>
+    <div id="liste"></div>
+    <footer>
+      <span id="zugangBis"></span><br>
+      <button class="ghost" id="demoStart" hidden>Demo: Startdatum ändern</button><br>
+      <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a>
+    </footer>
+  </main>
+</section>
+
+<!-- ===== Detailansicht ===== -->
+<section id="detail" aria-modal="true" role="dialog">
+  <div class="dtop"><button class="ghost" id="zurueck">← Zurück</button><b id="dKopf"></b></div>
+  <div class="dbody">
+    <h2 id="dTitel"></h2>
+    <div id="dMedium"></div>
+    <div id="dKarten"></div>
+    <label class="chk"><input type="checkbox" id="dErledigt"> <span id="dErledigtText">Erledigt</span></label>
+  </div>
+</section>
+
+<!-- ===== Fragebogen / Wochen-Feedback ===== -->
+<section id="fb" aria-modal="true" role="dialog">
+  <div class="fbkopf"><h2 id="fbTitel"></h2><p id="fbIntro"></p></div>
+  <div class="fbbody">
+    <div id="fbFragen"></div>
+    <label class="einw" id="fbEinw" hidden><input type="checkbox" id="fbEinwBox">
+      <span>Ich bin einverstanden, dass meine Antworten gespeichert und nur von meinem Mentaltrainer für mein Training genutzt werden. <b>Unter 14 Jahren:</b> Meine Eltern sind damit einverstanden. <a href="../datenschutz.html" target="_blank">Datenschutz-Info</a></span></label>
+    <div id="fbFehler" hidden></div>
+    <div class="fbaktion"><button class="ghost" id="fbSpaeter" hidden>Später</button><button id="fbSenden">Absenden</button></div>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="fragebogen.js"></script>
+<script src="demo-inhalte.js"></script>
 <script>
-const P = window.PROGRAMM, TAG = 864e5;
+const C = window.APP_CONFIG, TAG = 864e5, OFFLINE_TAGE = 7;
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const datum = iso => new Date(iso + "T00:00:00").toLocaleDateString("de-AT", { day: "numeric", month: "long" });
+const istDemo = !C.api;
+let D = null, tab = "wochen";
 
-// Startdatum: per Link (?start=2027-01-12) oder beim ersten Öffnen = heute
-const q = new URLSearchParams(location.search).get("start");
-if (q && !isNaN(Date.parse(q))) localStorage.setItem("start", q);
-if (!localStorage.getItem("start")) localStorage.setItem("start", new Date().toISOString().slice(0, 10));
-const start = new Date(localStorage.getItem("start") + "T00:00:00");
-const erledigt = JSON.parse(localStorage.getItem("erledigt") || "[]");
+document.title = C.programm;
+$("lTitel").textContent = C.programm;
+$("hpLink").href = C.homepage;
 
-const tage = Math.floor((Date.now() - start) / TAG);
-const frei = Math.max(0, Math.min(P.wochen.length, Math.floor(tage / 7) + 1));
-const datum = d => d.toLocaleDateString("de-AT", { day: "numeric", month: "long" });
-const freiAb = i => new Date(start.getTime() + i * 7 * TAG);
+// ---------- Zugang prüfen ----------
+const GRUENDE = {
+  unbekannt: "Dieser Zugangscode ist nicht bekannt. Bitte prüfe die Schreibweise.",
+  gesperrt: "Dieser Zugang ist nicht aktiv. Bitte melde dich bei deinem Mentaltrainer.",
+  abgelaufen: "Dein Programm ist abgeschlossen und der Zugang ist abgelaufen. Danke, dass du dabei warst! Für eine Verlängerung melde dich gerne.",
+  nochNicht: "Dein Programm startet am {start}. Ab dann kannst du dich hier anmelden.",
+  netz: "Keine Verbindung. Bitte prüfe deine Internetverbindung und versuche es erneut."
+};
+
+async function abfragen(code) {
+  if (istDemo) return demoDaten(code);
+  const r = await fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ code }) });
+  if (!r.ok) throw new Error("netz");
+  return r.json();
+}
+
+function demoDaten(code) {
+  if (code.replace(/[^A-Z0-9]/gi, "").toUpperCase() !== "DEMO") return { ok: false, grund: "unbekannt" };
+  let s = localStorage.getItem("demoStart");
+  if (!s) { s = new Date(Date.now() - 21 * TAG).toISOString().slice(0, 10); localStorage.setItem("demoStart", s); }
+  const start = new Date(s + "T00:00:00").getTime();
+  const woche = Math.max(1, Math.min(16, Math.floor((Date.now() - start) / TAG / 7) + 1));
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const fb = !localStorage.getItem("demoFB:start") ? "start" : (woche >= 16 && !localStorage.getItem("demoFB:ende") ? "ende" : null);
+  const feedback = woche >= 2 && !localStorage.getItem("demoFB:w" + (woche - 1)) ? woche - 1 : null;
+  return { fragebogen: fb, feedback,
+    ok: true, programm: C.programm, name: "Demo", start: s, bis: iso(start + 20 * 7 * TAG), woche, gesamt: 16,
+    wochen: DEMO.wochen.map((w, i) => i + 1 <= woche ? { nr: i + 1, frei: true, freiAb: iso(start + i * 7 * TAG), ...w } : { nr: i + 1, titel: w.titel, frei: false, freiAb: iso(start + i * 7 * TAG) }),
+    visualisierungen: DEMO.visualisierungen.map((v, i) => woche >= v.abWoche ? { nr: i + 1, frei: true, freiAb: iso(start + (v.abWoche - 1) * 7 * TAG), ...v } : { nr: i + 1, titel: v.titel, dauer: v.dauer, abWoche: v.abWoche, frei: false, freiAb: iso(start + (v.abWoche - 1) * 7 * TAG) })
+  };
+}
+
+function fehlerText(res) { return (GRUENDE[res.grund] || GRUENDE.unbekannt).replace("{start}", res.start ? datum(res.start) : ""); }
+
+function zeigeLogin(meldung) {
+  $("app").hidden = true; $("login").hidden = false;
+  $("fehler").hidden = !meldung; $("fehler").textContent = meldung || "";
+}
+
+function abmelden(meldung) {
+  localStorage.removeItem("code"); localStorage.removeItem("daten"); localStorage.removeItem("datenZeit");
+  D = null; zeigeLogin(meldung);
+}
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const code = $("code").value.trim().toUpperCase();
+  $("loginBtn").disabled = true; $("loginBtn").textContent = "Prüfe …"; $("fehler").hidden = true;
+  try {
+    const res = await abfragen(code);
+    if (!res.ok) return zeigeLogin(fehlerText(res));
+    localStorage.setItem("code", code);
+    speichern(res); weiter();
+  } catch (_) { zeigeLogin(GRUENDE.netz); }
+  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Anmelden"; }
+};
+
+function speichern(res) { D = res; localStorage.setItem("daten", JSON.stringify(res)); localStorage.setItem("datenZeit", Date.now()); }
+
+// Beim Öffnen: sofort aus dem Zwischenspeicher anzeigen, dann beim Server neu prüfen
+async function start() {
+  const code = localStorage.getItem("code");
+  if (!code) return zeigeLogin();
+  try { D = JSON.parse(localStorage.getItem("daten")); } catch (_) {}
+  const alt = Date.now() - Number(localStorage.getItem("datenZeit") || 0) > OFFLINE_TAGE * TAG;
+  if (D && !alt) weiter();
+  try {
+    const res = await abfragen(code);
+    if (!res.ok) return abmelden(fehlerText(res));   // gesperrt / abgelaufen → sofort raus
+    speichern(res); weiter();
+  } catch (_) {
+    if (!D || alt) zeigeLogin(GRUENDE.netz);
+  }
+}
+
+$("abmelden").onclick = () => { if (confirm("Wirklich abmelden? Du brauchst dann wieder deinen Zugangscode.")) abmelden(); };
+
+// ---------- Anzeige ----------
+const erledigtKey = () => "erledigt:" + (localStorage.getItem("code") || "");
+const ladeErledigt = () => JSON.parse(localStorage.getItem(erledigtKey()) || "{}");
+
+function zeigeApp() {
+  $("login").hidden = true; $("app").hidden = false;
+  $("demoBanner").hidden = !istDemo; $("demoStart").hidden = !istDemo;
+  render();
+}
 
 function render() {
-  $("titel").textContent = P.titel;
-  $("untertitel").textContent = P.untertitel;
-  $("fortschritt").style.width = (erledigt.length / P.wochen.length * 100) + "%";
-  $("stand").textContent = `${erledigt.length} von ${P.wochen.length} erledigt`;
-  $("naechste").textContent = frei < P.wochen.length ? `Woche ${frei + 1} ab ${datum(freiAb(frei))}` : "Alle Wochen frei 🎉";
-  $("liste").innerHTML = "";
-  P.wochen.forEach((w, i) => {
-    const offen = i < frei, done = erledigt.includes(i);
-    const b = document.createElement("button");
-    b.className = "week" + (offen ? "" : " locked") + (done ? " done" : "") + (i === frei - 1 && !done ? " now" : "");
-    b.innerHTML = `<span class="n">${done ? "✓" : i + 1}</span><span class="t">${w.titel}<small>${offen ? (done ? "Erledigt" : i === frei - 1 ? "Neu diese Woche" : "Freigeschaltet") : "🔒 ab " + datum(freiAb(i))}</small></span>`;
-    b.onclick = () => offen ? oeffnen(i) : null;
-    $("liste").appendChild(b);
+  if (!D) return;
+  const er = ladeErledigt();
+  const fertig = D.wochen.filter(w => er["w" + w.nr]).length;
+  const visuFrei = D.visualisierungen.filter(v => v.frei).length;
+  const visuNeu = D.visualisierungen.some(v => v.frei && !er["v" + v.nr]);
+  const naechste = D.wochen.find(w => !w.frei);
+
+  $("hallo").textContent = `Hallo ${D.name}! 👋`;
+  $("untertitel").textContent = C.untertitel;
+  $("fortschritt").style.width = (fertig / D.gesamt * 100) + "%";
+  $("stand").textContent = `Woche ${D.woche} · ${fertig} von ${D.gesamt} erledigt`;
+  $("naechste").textContent = naechste ? `Woche ${naechste.nr} ab ${datum(naechste.freiAb)}` : "Alle Wochen frei 🎉";
+  $("zugangBis").textContent = D.bis ? `Dein Zugang ist gültig bis ${new Date(D.bis + "T00:00:00").toLocaleDateString("de-AT")}.` : "";
+  $("tabVisu").innerHTML = "Visualisierungen" + (visuFrei ? (visuNeu ? '<span class="badge">neu</span>' : "") : " 🔒");
+  $("tabWochen").setAttribute("aria-selected", tab === "wochen");
+  $("tabVisu").setAttribute("aria-selected", tab === "visu");
+  $("tabAbz").setAttribute("aria-selected", tab === "abz");
+  $("tabAbz").innerHTML = "🏅 " + abzeichen().filter(a => a.da).length;
+  $("feedbackCard").hidden = !D.feedback || tab === "abz";
+  $("feedbackTitel").textContent = D.feedback ? `Wochen-Feedback zu Woche ${D.feedback}` : "";
+  pruefeNeueAbzeichen();
+
+  const L = $("liste"); L.innerHTML = "";
+  if (tab === "wochen") {
+    D.wochen.forEach(w => {
+      const done = er["w" + w.nr], jetzt = w.nr === D.woche && !done;
+      L.appendChild(eintrag("item" + (w.frei ? "" : " locked") + (done ? " done" : "") + (jetzt ? " now" : ""),
+        done ? "✓" : w.nr, w.titel,
+        w.frei ? (done ? "Erledigt" : jetzt ? "Neu diese Woche" : "Freigeschaltet") : "🔒 ab " + datum(w.freiAb),
+        w.frei ? () => oeffnen("w", w) : null));
+    });
+  } else if (tab === "abz") {
+    L.insertAdjacentHTML("beforeend", `<div class="info"><b>🏅 Deine Abzeichen</b>Sammle Abzeichen, indem du dranbleibst: Wochen abschließen, Visualisierungen anhören und Feedback geben.</div>`);
+    L.insertAdjacentHTML("beforeend", `<div class="abz">${abzeichen().map(a => `<div class="${a.da ? "" : "zu"}"><span>${a.icon}</span><b>${esc(a.name)}</b>${esc(a.text)}</div>`).join("")}</div>`);
+  } else {
+    if (!visuFrei) {
+      const ab = D.visualisierungen[0];
+      L.insertAdjacentHTML("beforeend", `<div class="info"><b>🧠 Deine Visualisierungs-Bibliothek</b>Hier warten ${D.visualisierungen.length} geführte Visualisierungen auf dich. Sie werden ${ab ? "am " + esc(datum(ab.freiAb)) + " (Woche " + esc(ab.abWoche) + ")" : "bald"} freigeschaltet – passend zum Thema Visualisierung.</div>`);
+    } else {
+      L.insertAdjacentHTML("beforeend", `<div class="info"><b>🧠 Visualisierungen</b>Such dir einen ruhigen Ort, setz Kopfhörer auf und schließ die Augen. Am besten abends oder vor dem Spiel. Du kannst sie so oft hören, wie du willst.</div>`);
+    }
+    D.visualisierungen.forEach(v => {
+      const done = er["v" + v.nr];
+      L.appendChild(eintrag("item visu" + (v.frei ? "" : " locked") + (done ? " done" : ""),
+        done ? "✓" : "◉", v.titel,
+        (v.dauer ? v.dauer + " · " : "") + (v.frei ? (done ? "Angehört" : "Bereit") : "🔒 ab Woche " + v.abWoche),
+        v.frei ? () => oeffnen("v", v) : null));
+    });
+  }
+}
+
+function eintrag(cls, n, titel, sub, onclick) {
+  const b = document.createElement("button");
+  b.className = cls;
+  b.innerHTML = `<span class="n">${esc(n)}</span><span class="t">${esc(titel)}<small>${esc(sub)}</small></span>`;
+  if (onclick) b.onclick = onclick; else b.setAttribute("aria-disabled", "true");
+  return b;
+}
+
+$("tabWochen").onclick = () => { tab = "wochen"; render(); };
+$("tabVisu").onclick = () => { tab = "visu"; render(); };
+$("tabAbz").onclick = () => { tab = "abz"; render(); };
+$("feedbackCard").onclick = () => zeigeFragebogen("woche", D.feedback);
+
+// ---------- Abzeichen ----------
+const zaehler = n => Number(localStorage.getItem(n + ":" + (localStorage.getItem("code") || "")) || 0);
+function abzeichen() {
+  const er = ladeErledigt();
+  const wo = D.wochen.filter(w => er["w" + w.nr]).length;
+  const vi = D.visualisierungen.filter(v => er["v" + v.nr]).length;
+  const fb = zaehler("feedbacks");
+  const start = D.fragebogen !== "start";
+  return [
+    { id: "start", icon: "🚀", name: "Gestartet", text: "Start-Check ausgefüllt", da: start },
+    { id: "w1", icon: "⚽", name: "Anpfiff", text: "Erste Woche abgeschlossen", da: wo >= 1 },
+    { id: "fb1", icon: "💬", name: "Ehrlich", text: "Erstes Wochen-Feedback gegeben", da: fb >= 1 },
+    { id: "visu1", icon: "🧠", name: "Kopfkino", text: "Erste Visualisierung angehört", da: vi >= 1 },
+    { id: "w4", icon: "🔥", name: "Dranbleiber", text: "4 Wochen abgeschlossen", da: wo >= 4 },
+    { id: "w8", icon: "⏱️", name: "Halbzeit", text: "8 Wochen abgeschlossen", da: wo >= 8 },
+    { id: "fb5", icon: "📝", name: "Feedback-Profi", text: "5 Wochen-Feedbacks gegeben", da: fb >= 5 },
+    { id: "visuAlle", icon: "🌟", name: "Visualisierungs-Profi", text: "Alle Visualisierungen angehört", da: D.visualisierungen.length > 0 && vi >= D.visualisierungen.length },
+    { id: "w12", icon: "💪", name: "Unaufhaltsam", text: "12 Wochen abgeschlossen", da: wo >= 12 },
+    { id: "w16", icon: "🏆", name: "Mental Stark", text: "Alle 16 Wochen geschafft", da: wo >= D.gesamt }
+  ];
+}
+let toastTimer;
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("zeigen"); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove("zeigen"), 3200); }
+function pruefeNeueAbzeichen() {
+  const key = "abzeichen:" + (localStorage.getItem("code") || "");
+  const alt = localStorage.getItem(key), bekannt = JSON.parse(alt || "[]");
+  const jetzt = abzeichen().filter(a => a.da).map(a => a.id);
+  const neu = abzeichen().filter(a => a.da && !bekannt.includes(a.id));
+  localStorage.setItem(key, JSON.stringify(jetzt));
+  if (alt !== null && neu.length) toast(`${neu[0].icon} Neues Abzeichen: ${neu[0].name}!`);
+}
+
+// ---------- Fragebögen ----------
+// Nach dem Login: zuerst Start-/Abschluss-Check (Pflicht), dann die App
+function weiter() {
+  if (D.fragebogen) zeigeFragebogen(D.fragebogen); else { $("fb").classList.remove("open"); zeigeApp(); }
+}
+
+let fbAktiv = null;
+function zeigeFragebogen(phase, woche) {
+  const def = phase === "woche" ? WOCHEN_FEEDBACK : { ...FRAGEBOGEN[phase], fragen: FRAGEBOGEN.fragen };
+  fbAktiv = { phase, woche, def, antworten: {} };
+  $("login").hidden = true; $("app").hidden = phase !== "woche";
+  $("fbTitel").textContent = phase === "woche" ? `${def.titel} – Woche ${woche}` : def.titel;
+  $("fbIntro").textContent = def.intro;
+  $("fbEinw").hidden = phase !== "start"; $("fbEinwBox").checked = false; $("fbEinw").classList.remove("fehlt");
+  $("fbSpaeter").hidden = phase !== "woche";
+  $("fbFehler").hidden = true;
+  zeichneFragen();
+  $("fb").classList.add("open"); $("fb").scrollTop = 0;
+}
+
+const sichtbar = q => !q.nurWenn || Object.entries(q.nurWenn).every(([k, v]) => fbAktiv.antworten[k] === v);
+
+function zeichneFragen() {
+  const A = fbAktiv.antworten, box = $("fbFragen");
+  box.innerHTML = "";
+  fbAktiv.def.fragen.forEach((q, i) => {
+    if (!sichtbar(q)) { delete A[q.spalte]; return; }
+    const d = document.createElement("div");
+    d.className = "frage"; d.dataset.i = i;
+    let html = `<div class="f">${esc(q.frage)}${q.pflicht === false ? " <i>(freiwillig)</i>" : ""}</div>`;
+    if (q.typ === "skala") {
+      html += `<div class="skala">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" data-w="${n}" aria-pressed="${A[q.spalte] === n}">${n}</button>`).join("")}</div><div class="skl"><span>${esc(q.links || "")}</span><span>${esc(q.rechts || "")}</span></div>`;
+    } else if (q.typ === "wahl" || q.typ === "mehrfach") {
+      const gew = q.typ === "mehrfach" ? (A[q.spalte] || []) : [A[q.spalte]];
+      html += `<div class="opts">${q.optionen.map(o => `<button type="button" data-w="${esc(o)}" aria-pressed="${gew.includes(o)}">${esc(o)}</button>`).join("")}</div>`;
+    } else {
+      html += `<textarea maxlength="1000" placeholder="${esc(q.platzhalter || "")}"></textarea>`;
+    }
+    d.innerHTML = html;
+    d.querySelectorAll("button[data-w]").forEach(b => b.onclick = () => {
+      const w = q.typ === "skala" ? Number(b.dataset.w) : b.dataset.w;
+      if (q.typ === "mehrfach") { const l = A[q.spalte] || []; A[q.spalte] = l.includes(w) ? l.filter(x => x !== w) : [...l, w]; if (!A[q.spalte].length) delete A[q.spalte]; }
+      else A[q.spalte] = w;
+      d.classList.remove("fehlt");
+      if (fbAktiv.def.fragen.some(x => x.nurWenn)) { const y = $("fb").scrollTop; zeichneFragen(); $("fb").scrollTop = y; }
+      else d.querySelectorAll("button[data-w]").forEach(x => x.setAttribute("aria-pressed", q.typ === "mehrfach" ? (A[q.spalte] || []).includes(x.dataset.w) : String(A[q.spalte]) === x.dataset.w));
+    });
+    const ta = d.querySelector("textarea");
+    if (ta) { ta.value = A[q.spalte] || ""; ta.oninput = () => { const v = ta.value.trim(); v ? A[q.spalte] = v : delete A[q.spalte]; d.classList.remove("fehlt"); }; }
+    box.appendChild(d);
   });
 }
 
-function oeffnen(i) {
-  const w = P.wochen[i];
-  $("dwoche").textContent = `Woche ${i + 1}`;
-  $("dtitel").textContent = w.titel;
-  $("dvideo").innerHTML = w.video
-    ? `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(w.video)}?dnt=1" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`
-    : "▶︎<br>Hier kommt dein Video<br>(Vimeo-ID in inhalte.js eintragen)";
-  $("dspieler").textContent = w.spieler;
-  $("deltern").textContent = w.eltern;
-  const c = $("derledigt");
-  c.checked = erledigt.includes(i);
-  c.onchange = () => {
-    const k = erledigt.indexOf(i);
-    c.checked ? k < 0 && erledigt.push(i) : k >= 0 && erledigt.splice(k, 1);
-    localStorage.setItem("erledigt", JSON.stringify(erledigt));
-    render();
-  };
-  $("detail").classList.add("open");
+$("fbSpaeter").onclick = () => { $("fb").classList.remove("open"); };
+$("fbSenden").onclick = async () => {
+  const A = fbAktiv.antworten;
+  let ersteLuecke = null;
+  document.querySelectorAll("#fbFragen .frage").forEach(d => {
+    const q = fbAktiv.def.fragen[d.dataset.i];
+    const fehlt = q.pflicht !== false && (A[q.spalte] === undefined || A[q.spalte] === "");
+    d.classList.toggle("fehlt", fehlt);
+    if (fehlt && !ersteLuecke) ersteLuecke = d;
+  });
+  if (fbAktiv.phase === "start" && !$("fbEinwBox").checked) { $("fbEinw").classList.add("fehlt"); ersteLuecke = ersteLuecke || $("fbEinw"); }
+  if (ersteLuecke) { ersteLuecke.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+  const antworten = { ...A };
+  if (fbAktiv.phase === "start") antworten["Einwilligung Datenschutz"] = "ja";
+  $("fbSenden").disabled = true; $("fbSenden").textContent = "Sende …"; $("fbFehler").hidden = true;
+  try {
+    const code = localStorage.getItem("code");
+    if (istDemo) localStorage.setItem("demoFB:" + (fbAktiv.phase === "woche" ? "w" + fbAktiv.woche : fbAktiv.phase), "1");
+    else {
+      const r = await fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aktion: "fragebogen", code, phase: fbAktiv.phase, woche: fbAktiv.woche, antworten }) });
+      const res = await r.json();
+      if (!res.ok) { if (res.grund && GRUENDE[res.grund] && res.grund !== "unbekannt") { $("fb").classList.remove("open"); return abmelden(fehlerText(res)); } throw new Error(); }
+    }
+    if (fbAktiv.phase === "woche") { localStorage.setItem("feedbacks:" + code, zaehler("feedbacks") + 1); D.feedback = null; }
+    else D.fragebogen = null;
+    speichern(D);
+    $("fb").classList.remove("open");
+    zeigeApp();
+    toast(fbAktiv.phase === "woche" ? "Danke für dein Feedback! 💪" : "Danke! Los geht's 🚀");
+  } catch (_) {
+    $("fbFehler").hidden = false; $("fbFehler").textContent = "Senden hat nicht geklappt. Bitte prüfe deine Internetverbindung und tippe noch einmal auf „Absenden“.";
+  } finally { $("fbSenden").disabled = false; $("fbSenden").textContent = "Absenden"; }
+};
+
+// Videos/Audios: Vimeo-, YouTube-Links oder direkte MP3/MP4-Links
+function medium(v) {
+  v = String(v || "").trim();
+  const platz = t => `<div class="medium">▶︎<br>${t}</div>`;
+  if (!v) return platz("Hier kommt das Video bzw. Audio<br>(Link im Google Sheet eintragen)");
+  let m;
+  if ((m = v.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i)) || (m = v.match(/^(\d+)(?:[\/:]([a-z0-9]+))?$/i)))
+    return `<div class="medium"><iframe src="https://player.vimeo.com/video/${m[1]}?dnt=1${m[2] ? "&h=" + m[2] : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  if ((m = v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)))
+    return `<div class="medium"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  if (/^https:\/\/\S+\.(mp3|m4a|aac|wav|ogg)(\?\S*)?$/i.test(v))
+    return `<div class="medium audio"><audio controls preload="none" src="${esc(v)}"></audio></div>`;
+  if (/^https:\/\/\S+\.(mp4|webm|mov)(\?\S*)?$/i.test(v))
+    return `<div class="medium"><video controls playsinline preload="metadata" src="${esc(v)}"></video></div>`;
+  return platz("Dieser Link wird nicht erkannt.<br>Bitte Vimeo-, YouTube- oder MP3-Link verwenden.");
+}
+
+function oeffnen(art, x) {
+  $("dKopf").textContent = art === "w" ? `Woche ${x.nr}` : "Visualisierung";
+  $("dTitel").textContent = x.titel;
+  $("dMedium").innerHTML = medium(x.video);
+  $("dKarten").innerHTML = art === "w"
+    ? `<div class="card"><h3>⚽ Deine Aufgabe diese Woche</h3>${esc(x.spieler)}</div><div class="card p"><h3>👨‍👩‍👦 Tipp für Eltern</h3>${esc(x.eltern)}</div>`
+    : (x.text ? `<div class="card"><h3>🧠 Darum geht's${x.dauer ? " · " + esc(x.dauer) : ""}</h3>${esc(x.text)}</div>` : "");
+  $("dErledigtText").textContent = art === "w" ? "Woche erledigt" : "Angehört";
+  const key = art + x.nr, c = $("dErledigt"), er = ladeErledigt();
+  c.checked = !!er[key];
+  c.onchange = () => { const e = ladeErledigt(); c.checked ? e[key] = 1 : delete e[key]; localStorage.setItem(erledigtKey(), JSON.stringify(e)); render(); };
+  $("detail").classList.add("open"); $("detail").scrollTop = 0;
   history.pushState({ d: 1 }, "");
 }
-const schliessen = () => { $("detail").classList.remove("open"); $("dvideo").innerHTML = ""; };
+const schliessen = () => { $("detail").classList.remove("open"); $("dMedium").innerHTML = ""; };
 $("zurueck").onclick = () => history.back();
 window.onpopstate = schliessen;
 
-$("reset").onclick = () => {
-  const v = prompt("Startdatum (JJJJ-MM-TT) – zum Testen z. B. ein Datum vor 5 Wochen:", localStorage.getItem("start"));
-  if (v && !isNaN(Date.parse(v))) { localStorage.setItem("start", v); location.reload(); }
+$("demoStart").onclick = () => {
+  const v = prompt("Demo-Startdatum (JJJJ-MM-TT) – z. B. ein Datum vor 5 Wochen:", localStorage.getItem("demoStart"));
+  if (v && !isNaN(Date.parse(v))) { localStorage.setItem("demoStart", v); speichern(demoDaten("DEMO")); render(); }
 };
 
-// Installations-Hinweis
+// ---------- Installation & Benachrichtigungen ----------
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (!standalone) {
-  const h = $("installHint");
-  h.hidden = false;
+  const h = $("installHint"); h.hidden = false;
   h.innerHTML = ios
     ? "<b>Als App installieren:</b> Tippe unten auf <b>Teilen</b> ⬆︎ und dann auf <b>„Zum Home-Bildschirm“</b>."
     : "<b>Als App installieren:</b> Tippe im Browser-Menü ⋮ auf <b>„App installieren“</b> bzw. „Zum Startbildschirm hinzufügen“.";
   addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
-    h.innerHTML = "<b>Als App installieren</b> – dann hast du das Programm immer griffbereit.<br><button id='inst'>Jetzt installieren</button>";
+    h.innerHTML = "<b>Als App installieren</b> – dann hast du dein Programm immer griffbereit.<br><button id='inst'>Jetzt installieren</button>";
     $("inst").onclick = () => e.prompt();
   });
 }
-
-// Benachrichtigungen (auf iPhone nur nach Installation möglich)
 if ("Notification" in window && Notification.permission === "default" && (standalone || !ios)) {
   $("pushHint").hidden = false;
   $("pushBtn").onclick = async () => {
@@ -172,13 +546,13 @@ if ("Notification" in window && Notification.permission === "default" && (standa
     if (r === "granted") {
       const reg = await navigator.serviceWorker.ready;
       reg.showNotification("Benachrichtigungen aktiv ✓", { body: "Du bekommst Bescheid, sobald eine neue Woche frei ist.", icon: "icon.svg" });
-      // TODO: hier später reg.pushManager.subscribe(...) und Abo an den Server senden
+      // Ausbaustufe: reg.pushManager.subscribe(...) und Abo an den Server senden
     }
   };
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-render();
+start();
 </script>
 </body>
 </html>
