@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mental Stark – 16 Wochen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#5a606a;--soft:#f0f2f5;--line:#eceef1;--y:#f9c041}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--soft);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:var(--ink);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 24px}
+header h1{margin:0;font-size:24px;font-weight:800}
+header p{margin:4px 0 16px;color:#c9ccd2;font-size:14px}
+.bar{height:8px;background:#333;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:8px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:#c9ccd2;margin-top:8px}
+main{padding:16px;max-width:640px;margin:0 auto}
+.hint{background:#fff;border:2px solid var(--y);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.45}
+.hint button{margin-top:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:var(--y);color:var(--ink);cursor:pointer}
+button.ghost{background:var(--soft)}
+.week{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;font-weight:600}
+.week .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--y);font-weight:800}
+.week small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+.week.locked{opacity:.55}
+.week.locked .n{background:var(--line);color:var(--mut)}
+.week.done .n{background:var(--y);color:var(--ink)}
+.week.now{outline:2px solid var(--y)}
+.week span.t{flex:1}
+/* Detail */
+#detail{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:5}
+#detail.open{display:block}
+.dtop{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.dtop b{font-size:15px}
+.dbody{padding:16px;max-width:640px;margin:0 auto}
+.dbody h2{margin:4px 0 14px;font-size:22px}
+.video{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#c9ccd2;font-size:14px;text-align:center}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.5}
+.card h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.card.p h3{color:#b8860b}
+label.chk{display:flex;gap:10px;align-items:center;margin:20px 0 40px;font-weight:600}
+label.chk input{width:22px;height:22px;accent-color:var(--ink)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 40px}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titel"></h1>
+  <p id="untertitel"></p>
+  <div class="bar"><i id="fortschritt" style="width:0"></i></div>
+  <div class="meta"><span id="stand"></span><span id="naechste"></span></div>
+</header>
+<main>
+  <div class="hint" id="installHint" hidden></div>
+  <div class="hint" id="pushHint" hidden>
+    <b>Erinnerung jede Woche?</b><br>Lass dich benachrichtigen, sobald ein neues Video freigeschaltet ist.
+    <br><button id="pushBtn">Benachrichtigungen erlauben</button>
+  </div>
+  <div id="liste"></div>
+  <footer>
+    <button class="ghost" id="reset">Demo: Startdatum ändern</button><br><br>
+    <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a>
+  </footer>
+</main>
+
+<section id="detail" aria-modal="true" role="dialog">
+  <div class="dtop"><button class="ghost" id="zurueck">← Zurück</button><b id="dwoche"></b></div>
+  <div class="dbody">
+    <h2 id="dtitel"></h2>
+    <div class="video" id="dvideo"></div>
+    <div class="card"><h3>⚽ Deine Aufgabe diese Woche</h3><div id="dspieler"></div></div>
+    <div class="card p"><h3>👨‍👩‍👦 Tipp für Eltern</h3><div id="deltern"></div></div>
+    <label class="chk"><input type="checkbox" id="derledigt"> Woche erledigt</label>
+  </div>
+</section>
+
+<script src="inhalte.js"></script>
+<script>
+const P = window.PROGRAMM, TAG = 864e5;
+const $ = id => document.getElementById(id);
+
+// Startdatum: per Link (?start=2027-01-12) oder beim ersten Öffnen = heute
+const q = new URLSearchParams(location.search).get("start");
+if (q && !isNaN(Date.parse(q))) localStorage.setItem("start", q);
+if (!localStorage.getItem("start")) localStorage.setItem("start", new Date().toISOString().slice(0, 10));
+const start = new Date(localStorage.getItem("start") + "T00:00:00");
+const erledigt = JSON.parse(localStorage.getItem("erledigt") || "[]");
+
+const tage = Math.floor((Date.now() - start) / TAG);
+const frei = Math.max(0, Math.min(P.wochen.length, Math.floor(tage / 7) + 1));
+const datum = d => d.toLocaleDateString("de-AT", { day: "numeric", month: "long" });
+const freiAb = i => new Date(start.getTime() + i * 7 * TAG);
+
+function render() {
+  $("titel").textContent = P.titel;
+  $("untertitel").textContent = P.untertitel;
+  $("fortschritt").style.width = (erledigt.length / P.wochen.length * 100) + "%";
+  $("stand").textContent = `${erledigt.length} von ${P.wochen.length} erledigt`;
+  $("naechste").textContent = frei < P.wochen.length ? `Woche ${frei + 1} ab ${datum(freiAb(frei))}` : "Alle Wochen frei 🎉";
+  $("liste").innerHTML = "";
+  P.wochen.forEach((w, i) => {
+    const offen = i < frei, done = erledigt.includes(i);
+    const b = document.createElement("button");
+    b.className = "week" + (offen ? "" : " locked") + (done ? " done" : "") + (i === frei - 1 && !done ? " now" : "");
+    b.innerHTML = `<span class="n">${done ? "✓" : i + 1}</span><span class="t">${w.titel}<small>${offen ? (done ? "Erledigt" : i === frei - 1 ? "Neu diese Woche" : "Freigeschaltet") : "🔒 ab " + datum(freiAb(i))}</small></span>`;
+    b.onclick = () => offen ? oeffnen(i) : null;
+    $("liste").appendChild(b);
+  });
+}
+
+function oeffnen(i) {
+  const w = P.wochen[i];
+  $("dwoche").textContent = `Woche ${i + 1}`;
+  $("dtitel").textContent = w.titel;
+  $("dvideo").innerHTML = w.video
+    ? `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(w.video)}?dnt=1" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    : "▶︎<br>Hier kommt dein Video<br>(Vimeo-ID in inhalte.js eintragen)";
+  $("dspieler").textContent = w.spieler;
+  $("deltern").textContent = w.eltern;
+  const c = $("derledigt");
+  c.checked = erledigt.includes(i);
+  c.onchange = () => {
+    const k = erledigt.indexOf(i);
+    c.checked ? k < 0 && erledigt.push(i) : k >= 0 && erledigt.splice(k, 1);
+    localStorage.setItem("erledigt", JSON.stringify(erledigt));
+    render();
+  };
+  $("detail").classList.add("open");
+  history.pushState({ d: 1 }, "");
+}
+const schliessen = () => { $("detail").classList.remove("open"); $("dvideo").innerHTML = ""; };
+$("zurueck").onclick = () => history.back();
+window.onpopstate = schliessen;
+
+$("reset").onclick = () => {
+  const v = prompt("Startdatum (JJJJ-MM-TT) – zum Testen z. B. ein Datum vor 5 Wochen:", localStorage.getItem("start"));
+  if (v && !isNaN(Date.parse(v))) { localStorage.setItem("start", v); location.reload(); }
+};
+
+// Installations-Hinweis
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (!standalone) {
+  const h = $("installHint");
+  h.hidden = false;
+  h.innerHTML = ios
+    ? "<b>Als App installieren:</b> Tippe unten auf <b>Teilen</b> ⬆︎ und dann auf <b>„Zum Home-Bildschirm“</b>."
+    : "<b>Als App installieren:</b> Tippe im Browser-Menü ⋮ auf <b>„App installieren“</b> bzw. „Zum Startbildschirm hinzufügen“.";
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    h.innerHTML = "<b>Als App installieren</b> – dann hast du das Programm immer griffbereit.<br><button id='inst'>Jetzt installieren</button>";
+    $("inst").onclick = () => e.prompt();
+  });
+}
+
+// Benachrichtigungen (auf iPhone nur nach Installation möglich)
+if ("Notification" in window && Notification.permission === "default" && (standalone || !ios)) {
+  $("pushHint").hidden = false;
+  $("pushBtn").onclick = async () => {
+    const r = await Notification.requestPermission();
+    $("pushHint").hidden = true;
+    if (r === "granted") {
+      const reg = await navigator.serviceWorker.ready;
+      reg.showNotification("Benachrichtigungen aktiv ✓", { body: "Du bekommst Bescheid, sobald eine neue Woche frei ist.", icon: "icon.svg" });
+      // TODO: hier später reg.pushManager.subscribe(...) und Abo an den Server senden
+    }
+  };
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+render();
+</script>
+</body>
+</html>

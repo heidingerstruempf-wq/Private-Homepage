@@ -1,0 +1,11 @@
+{
+  "name": "Mental Stark – 16 Wochen",
+  "short_name": "Mental Stark",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "de",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
